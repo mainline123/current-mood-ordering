@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current Mood | Order Online | Negril</title>
+
+<style>
+:root{
+--teal:#004c50;
+--dark:#003437;
+--gold:#e9b94c;
+--cream:#fff8e8;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--cream);
+color:#173638;
+}
+
+header{
+background:linear-gradient(135deg,#002c30,#00656a);
+color:white;
+text-align:center;
+padding:35px 20px;
+border-bottom:5px solid var(--gold);
+}
+
+header img{
+width:230px;
+max-width:90%;
+border-radius:15px;
+}
+
+h1{
+font-family:Georgia,serif;
+font-size:42px;
+margin:10px 0;
+}
+
+header p{letter-spacing:3px}
+
+.tagline{
+color:var(--gold);
+font-family:Georgia,serif;
+font-size:23px;
+font-style:italic;
+}
+
+nav{
+display:flex;
+overflow:auto;
+gap:8px;
+padding:12px;
+background:var(--dark);
+position:sticky;
+top:0;
+z-index:5;
+}
+
+button{
+background:var(--teal);
+color:white;
+border:0;
+border-radius:8px;
+padding:12px 16px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav button{
+white-space:nowrap;
+background:#17686b;
+}
+
+nav button.active{
+background:var(--gold);
+color:var(--dark);
+}
+
+main{
+max-width:1400px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:1fr 350px;
+gap:24px;
+}
+
+h2{
+font-family:Georgia,serif;
+color:var(--teal);
+font-size:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+}
+
+.item{
+background:white;
+border:1px solid #e5d8b8;
+border-radius:12px;
+padding:18px;
+box-shadow:0 3px 8px #0000000b;
+display:flex;
+flex-direction:column;
+}
+
+.item h3{
+margin:0 0 10px;
+}
+
+.item p{
+color:#526264;
+line-height:1.5;
+flex:1;
+}
+
+.price{
+font-size:23px;
+font-weight:bold;
+color:var(--teal);
+margin:12px 0;
+}
+
+aside{
+background:white;
+border:2px solid var(--gold);
+border-radius:15px;
+padding:20px;
+position:sticky;
+top:85px;
+align-self:start;
+}
+
+input,select,textarea{
+font:inherit;
+width:100%;
+padding:12px;
+border:1px solid #bbb;
+border-radius:7px;
+background:white;
+}
+
+input[type=checkbox]{
+width:auto;
+}
+
+label{
+display:block;
+margin:12px 0;
+}
+
+.cartline{
+border-bottom:1px solid #ddd;
+padding:12px 0;
+}
+
+.remove{
+background:#eee;
+color:#333;
+padding:6px 10px;
+font-size:12px;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+margin:20px 0;
+}
+
+.submit{
+width:100%;
+background:var(--teal);
+padding:16px;
+font-size:18px;
+}
+
+dialog{
+width:min(500px,94vw);
+border:2px solid var(--gold);
+border-radius:15px;
+padding:24px;
+max-height:90vh;
+overflow:auto;
+}
+
+dialog::backdrop{
+background:#0009;
+}
+
+.notice{
+padding:12px;
+background:#fff0c9;
+border-radius:8px;
+font-size:14px;
+line-height:1.5;
+}
+
+footer{
+background:var(--dark);
+color:white;
+padding:30px;
+text-align:center;
+line-height:1.8;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+line-height:1.5;
+}
+
+@media(max-width:800px){
+main{grid-template-columns:1fr;padding:14px}
+aside{position:static}
+h1{font-size:34px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.item{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="logo.png" alt="Current Mood"
+onerror="this.style.display='none'">
+
+<h1>Current Mood</h1>
+
+<p>BAR • KITCHEN • BLENDS</p>
+
+<div class="tagline">
+What's Your Current Mood?
+</div>
+
+<p style="letter-spacing:1px">
+Negril, Jamaica
+</p>
+
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+
+<section>
+
+<h2 id="category"></h2>
+
+<div class="grid" id="menu"></div>
+
+</section>
+
+<aside id="basket">
+
+<h2>Your Order</h2>
+
+<div id="cart"></div>
+
+<div class="total" id="total">$0.00</div>
+
+<p class="notice">
+Menu subtotal only. Taxes, service charges
+and market-price items will be confirmed
+by the restaurant. Currency is provisionally USD.
+</p>
+
+<form id="checkout">
+
+<label>Your Name
+<input name="customer" required maxlength="100">
+</label>
+
+<label>Phone / WhatsApp
+<input name="phone" type="tel" required maxlength="40">
+</label>
+
+<label>Email (optional)
+<input name="email" type="email">
+</label>
+
+<label>Order Type
+<select name="type" id="type">
+<option>Dine In</option>
+<option>Hotel Room Request</option>
+<option>Takeaway</option>
+</select>
+</label>
+
+<label id="locationLabel">Table Number
+<input name="location" id="location" required>
+</label>
+
+<label>Special Instructions
+<textarea name="instructions" rows="3"
+placeholder="Allergies, dietary requirements or other requests"></textarea>
+</label>
+
+<button class="submit" type="submit" id="send">
+Submit Order Request
+</button>
+
+<p id="result" role="status"></p>
+
+</form>
+
+</aside>
+
+</main>
+
+<dialog id="custom">
+
+<form id="customForm">
+
+<h2 id="foodName"></h2>
+
+<p id="foodDesc"></p>
+
+<div id="choices"></div>
+
+<label>Quantity
+<input type="number" id="quantity"
+value="1" min="1" max="20" required>
+</label>
+
+<label>Preparation Instructions
+<textarea id="notes" rows="2"></textarea>
+</label>
+
+<div class="price" id="foodPrice"></div>
+
+<button type="submit">Add to Order</button>
+
+<button type="button"
+style="background:#777"
+onclick="document.getElementById('custom').close()">
+Cancel
+</button>
+
+</form>
+
+</dialog>
+
+<footer>
+
+<strong>Current Mood</strong><br>
+Bar • Kitchen • Blends<br>
+Negril, Jamaica
+
+<br><br>
+
+Powered by<br>
+Halifax Virtual Media Masters & Events Ltd.
+
+</footer>
+
+<script>
+
+// Insert the Web3Forms access key here
+// after the receiving email is confirmed.
+
+const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+const menu = [];
+
+function add(category,name,price,description="",options=[],extras=[]){
+
+menu.push({
+category,name,price,description,options,extras
+});
+
+}
+
+const eggs=[
+"Fried","Scrambled","Boiled","Poached"
+];
+
+const breakfastExtras=[
+["Bacon",2],
+["Sausage",2],
+["Cheese",1],
+["Plantain",2],
+["Callaloo",1]
+];
+
+add("Breakfast","Breakfast Package",12,
+"Coffee or tea, fresh fruit, and your choice of eggs with toast or porridge with a saltfish fritter.",
+[
+["Beverage",["Coffee","Tea"]],
+["Breakfast choice",[
+"Fried eggs with toast",
+"Scrambled eggs with toast",
+"Boiled eggs with toast",
+"Poached eggs with toast",
+"Porridge and saltfish fritter"
+]]
+],breakfastExtras);
+
+add("Breakfast","CM Jamaican Breakfast",15,
+"Today's selection is subject to availability.",
+[],breakfastExtras);
+
+add("Breakfast","CM Breakfast Wrap",10,
+"Your choice of protein wrapped up for a satisfying start to the day.",
+[],breakfastExtras);
+
+add("Breakfast","CM Breakfast Hash",12,
+"Bad Dawg hot dog, golden potatoes, onions, peppers, cheese and eggs.",
+[["Egg preparation",eggs]],breakfastExtras);
+
+add("Breakfast","Eggs & Toast",5,
+"Eggs prepared your way, served with toast.",
+[["Egg preparation",eggs]],breakfastExtras);
+
+add("Breakfast","Vegetarian Omelette",10,
+"Three eggs, callaloo and peppers.",
+[],breakfastExtras);
+
+add("Breakfast","Loaded Omelette",13,
+"Three eggs, mushrooms, sausage, peppers, feta and spinach.",
+[],breakfastExtras);
+
+add("Breakfast","Bacon & Cheese Omelette",12,
+"Three-egg omelette with bacon and cheese.",
+[],breakfastExtras);
+
+add("Breakfast","Cornbread French Toast Sticks",9,
+"Golden cornbread sticks with a French-toast twist.");
+
+add("Breakfast","Pancakes",7,
+"Served with butter and syrup.");
+
+add("Breakfast","Saltfish Fritters",5,
+"Served with fresh pineapple salsa.");
+
+add("Breakfast","Egg Sandwich",7);
+
+add("Breakfast","Small Fruit Bowl",3,
+"Seasonal fresh fruit.");
+
+add("Breakfast","Large Fruit Plate",8,
+"A generous serving of seasonal fruit.");
+
+breakfastExtras.forEach(([name,price])=>
+add("Breakfast Add-ons",name,price)
+);
+
+const bowlDescription=
+"Lemongrass rice, fresh island slaw and sauce matched to your protein.";
+
+[
+["Chicken Katsu",14],
+["Korean Fried Chicken",15],
+["Bang Bang Shrimp",17],
+["Jerk Chicken",14],
+["Fish",17],
+["Curry Chicken",14],
+["Brown Stew Chicken",14],
+["Lobster",null],
+["Falafel Mood Bowl",14]
+].forEach(([name,price])=>
+add("Mood Bowls",name,price,bowlDescription)
+);
+
+const chickenOptions=[
+["Serving style",["With Fries","As a Bowl"]]
+];
+
+add("Korean Fried Chicken","Plain",14,
+"Crispy and seasoned.",chickenOptions);
+
+add("Korean Fried Chicken","Korean BBQ",15,
+"Sticky, sweet-spicy gochujang BBQ glaze.",
+chickenOptions);
+
+add("Korean Fried Chicken","Padak Soy Garlic",15,
+"Soy-garlic sauce and fresh scallion.",
+chickenOptions);
+
+add("Island Comfort","Escovitch or Steamed Fish",19,
+"Crisp-fried with pickled vegetables or gently steamed with aromatic seasoning.",
+[["Preparation",["Escovitch","Steamed"]]]);
+
+add("Island Comfort","Brown Stew Fish",19,
+"Tender fish simmered in brown stew gravy.");
+
+add("Island Comfort","Garlic Lobster",null,
+"Lobster in fragrant garlic butter, subject to availability.");
+
+add("Sandwiches & Burgers","Chicken Sandwich",13,
+"Fresh toppings and house sauce.",
+[["Preparation",["Crispy","Grilled"]]]);
+
+add("Sandwiches & Burgers","Fish Sandwich",15,
+"Crunchy slaw and esco-tartar sauce.",
+[["Preparation",["Crispy","Grilled"]]]);
+
+add("Sandwiches & Burgers","CM Chicken Club",13,
+"Chicken, crispy bacon, lettuce and tomato on toasted bread.");
+
+add("Sandwiches & Burgers","Kernel's Single Burger",11,
+"Grilled beef, house toppings and sauce.",
+[],[["Bacon Jam",2]]);
+
+add("Sandwiches & Burgers","Kernel's Double Burger",14,
+"Double grilled beef, house toppings and sauce.",
+[],[["Bacon Jam",2]]);
+
+add("Sandwiches & Burgers","Egg Sandwich",7);
+
+add("Start Small & Share","Wings",13,
+"Crispy chicken wings.",
+[["Flavour",[
+"Korean BBQ","Padak Soy Garlic","Plain","Buffalo"
+]]]);
+
+add("Start Small & Share","Bang Bang Shrimp",16,
+"Golden shrimp tossed in sweet-spicy Bang Bang sauce.");
+
+add("Start Small & Share","Shrimp Rangoon",15,
+"Crunchy wontons with shrimp and creamy cheese.");
+
+add("Start Small & Share","Jerk Chicken Taquitos",13,
+"Crisp rolled tortillas with jerk chicken.");
+
+add("Start Small & Share","Vegetable Spring Rolls",11,
+"Golden rolls with savoury vegetable filling.");
+
+add("Start Small & Share","Pico'd Saltfish",13,
+"Savoury saltfish with fresh pico-style toppings.");
+
+add("Start Small & Share","Loaded Fries",10,
+"Hot fries, cheese sauce and toppings.");
+
+add("Start Small & Share","Falafel Bites",11,
+"Golden chickpea bites with citrus-herb dip.");
+
+add("Start Small & Share","Quesadillas",14,
+"Toasted tortillas with melted cheese.",
+[["Filling",[
+"Chicken","Shrimp","Pork","Lobster if available"
+]]]);
+
+add("Start Small & Share","Callaloo Dip & Chips",10,
+"Warm, creamy callaloo dip with crunchy chips.");
+
+add("Start Small & Share","CM Sharing Platter",45,
+"Wings, jerk chicken taquitos, vegetable spring rolls and Bang Bang shrimp. Serves 3–4.");
+
+add("Kids Meals","Grilled Cheese",6);
+
+add("Kids Meals","Chicken Strips",8);
+
+add("Kids Meals","Pasta",6,"",
+[["Sauce",["Butter","Tomato Sauce"]]]);
+
+add("Kids Meals","Chicken & Rice",8);
+
+[
+["Lemongrass Rice",4],
+["Fries",5],
+["Fried Plantain",4],
+["Steamed Vegetables",4],
+["Rice & Peas",4],
+["Loaded Fries",10],
+["Steamed Cabbage",4],
+["Island Slaw",4]
+].forEach(([name,price])=>
+add("Sides",name,price)
+);
+
+const $=id=>document.getElementById(id);
+
+const money=n=>"$"+Number(n).toFixed(2);
+
+const cart=[];
+
+let current;
+
+const categories=[
+...new Set(menu.map(x=>x.category))
+];
+
+categories.forEach(category=>{
+
+const b=document.createElement("button");
+
+b.textContent=category;
+
+b.onclick=()=>showCategory(category);
+
+$("nav").append(b);
+
+});
+
+function showCategory(category){
+
+$("category").textContent=category;
+
+document.querySelectorAll("nav button")
+.forEach(b=>b.classList.toggle(
+"active",b.textContent===category
+));
+
+$("menu").replaceChildren();
+
+menu.filter(x=>x.category===category)
+.forEach(item=>{
+
+const card=document.createElement("article");
+
+card.className="item";
+
+const title=document.createElement("h3");
+title.textContent=item.name;
+
+const desc=document.createElement("p");
+desc.textContent=item.description;
+
+const price=document.createElement("div");
+price.className="price";
+
+price.textContent=item.price===null
+?"Market Price":money(item.price);
+
+const button=document.createElement("button");
+button.textContent="Choose";
+button.onclick=()=>customize(item);
+
+card.append(title,desc,price,button);
+
+$("menu").append(card);
+
+});
+
+}
+
+function customize(item){
+
+current=item;
+
+$("foodName").textContent=item.name;
+$("foodDesc").textContent=item.description;
+
+$("quantity").value=1;
+$("notes").value="";
+
+$("choices").replaceChildren();
+
+item.options.forEach(([name,values])=>{
+
+const label=document.createElement("label");
+
+label.textContent=name;
+
+const select=document.createElement("select");
+
+select.dataset.label=name;
+
+values.forEach(v=>select.add(new Option(v,v)));
+
+label.append(select);
+
+$("choices").append(label);
+
+});
+
+item.extras.forEach(([name,price])=>{
+
+const label=document.createElement("label");
+
+const input=document.createElement("input");
+
+input.type="checkbox";
+input.value=name;
+input.dataset.price=price;
+
+label.append(input,
+document.createTextNode(
+" "+name+" (+"+money(price)+")"
+));
+
+$("choices").append(label);
+
+});
+
+updatePrice();
+
+$("custom").showModal();
+
+}
+
+function selection(){
+
+const options=[
+...$("choices").querySelectorAll("select")
+].map(x=>x.dataset.label+": "+x.value);
+
+const extras=[
+...$("choices").querySelectorAll(
+"input:checked"
+)];
+
+const extraPrice=extras.reduce(
+(sum,x)=>sum+Number(x.dataset.price),0
+);
+
+return {
+
+name:current.name,
+
+category:current.category,
+
+price:current.price===null
+?null:current.price+extraPrice,
+
+quantity:Number($("quantity").value),
+
+options:[
+...options,
+...extras.map(x=>x.value)
+],
+
+notes:$("notes").value
+
+};
+
+}
+
+function updatePrice(){
+
+if(!current)return;
+
+const x=selection();
+
+$("foodPrice").textContent=
+x.price===null
+?"Market Price — confirmation required"
+:money(x.price*x.quantity);
+
+}
+
+$("customForm").oninput=updatePrice;
+
+$("customForm").onsubmit=e=>{
+
+e.preventDefault();
+
+cart.push(selection());
+
+$("custom").close();
+
+renderCart();
+
+};
+
+function subtotal(){
+
+return cart.reduce((sum,x)=>
+sum+(x.price===null?0:x.price*x.quantity),0
+);
+
+}
+
+function renderCart(){
+
+$("cart").replaceChildren();
+
+if(!cart.length){
+
+$("cart").textContent="Your basket is empty.";
+
+}
+
+cart.forEach((item,index)=>{
+
+const line=document.createElement("div");
+line.className="cartline";
+
+const title=document.createElement("strong");
+
+title.textContent=
+item.quantity+" × "+item.name;
+
+const details=document.createElement("p");
+
+details.textContent=
+item.options.join(", ")+" "+item.notes;
+
+const price=document.createElement("p");
+
+price.textContent=item.price===null
+?"Market price"
+:money(item.price*item.quantity);
+
+const remove=document.createElement("button");
+
+remove.className="remove";
+remove.textContent="Remove";
+
+remove.onclick=()=>{
+
+cart.splice(index,1);
+renderCart();
+
+};
+
+line.append(title,details,price,remove);
+
+$("cart").append(line);
+
+});
+
+$("total").textContent=
+"Subtotal: "+money(subtotal())+
+(cart.some(x=>x.price===null)
+?" + market-price items":"");
+
+}
+
+$("type").onchange=()=>{
+
+const type=$("type").value;
+
+const label=$("locationLabel");
+
+label.firstChild.textContent=
+type==="Dine In"?"Table Number":
+type==="Hotel Room Request"?"Hotel / Room Number":
+"Pickup Instructions (optional)";
+
+$("location").required=type!=="Takeaway";
+
+};
+
+$("checkout").onsubmit=async e=>{
+
+e.preventDefault();
+
+if(!cart.length){
+
+$("result").textContent=
+"Please add food to your order.";
+
+return;
+
+}
+
+const customer=Object.fromEntries(
+new FormData(e.target)
+);
+
+const reference=
+"CM-"+Date.now().toString(36).toUpperCase();
+
+const items=cart.map(x=>
+
+`${x.quantity} × ${x.name} (${x.category})
+Options: ${x.options.join(", ")||"None"}
+Instructions: ${x.notes||"None"}
+Price: ${x.price===null
+?"Market price":money(x.price*x.quantity)}`
+
+).join("\n\n");
+
+const message=`
+
+CURRENT MOOD — NEW ORDER REQUEST
+
+Reference: ${reference}
+
+Customer: ${customer.customer}
+Phone: ${customer.phone}
+Email: ${customer.email||"Not provided"}
+
+Order type: ${customer.type}
+Location: ${customer.location}
+
+ORDER ITEMS
+
+${items}
+
+Menu subtotal: ${money(subtotal())}
+Currency: USD — pending confirmation
+
+${cart.some(x=>x.price===null)
+?"Market-price items require confirmation.":""}
+
+Special instructions:
+${customer.instructions||"None"}
+
+Taxes and service charges not included.
+Restaurant must confirm availability,
+final price and order acceptance.
+
+`;
+
+if(ACCESS_KEY==="YOUR_WEB3FORMS_ACCESS_KEY"){
+
+$("result").textContent=
+"Demo mode: Your order is ready, but email delivery is not connected yet.";
+
+return;
+
+}
+
+$("send").disabled=true;
+
+$("result").textContent="Sending order request...";
+
+try{
+
+const response=await fetch(
+"https://api.web3forms.com/submit",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+
+body:JSON.stringify({
+
+access_key:ACCESS_KEY,
+
+subject:"Current Mood Order "+reference,
+
+from_name:"Current Mood Online Ordering",
+
+message:message
+
+})
+
+});
+
+const data=await response.json();
+
+if(!response.ok||!data.success){
+
+throw new Error("Submission failed");
+
+}
+
+$("result").textContent=
+"Order request submitted! Reference: "+
+reference+
+". Please wait for confirmation from the restaurant.";
+
+cart.length=0;
+
+e.target.reset();
+
+$("type").onchange();
+
+renderCart();
+
+}catch(error){
+
+$("result").textContent=
+"Unable to submit your order. Please contact the restaurant directly.";
+
+}finally{
+
+$("send").disabled=false;
+
+}
+
+};
+
+showCategory(categories[0]);
+
+renderCart();
+
+</script>
+
+</body>
+</html>
