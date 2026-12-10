@@ -224,7 +224,7 @@ Island favourites. Crispy bites. Good company.
 <p class="notice">
 Menu subtotal only. Taxes, service charges
 and market-price items will be confirmed
-by the restaurant. Prices are provisionally USD.
+by the restaurant. Prices are in USD. A 10% service charge applies to dine-in and bar service only; no service charge on takeaway. Final totals will be confirmed by the restaurant.
 </p>
 
 <form id="checkout">
@@ -328,197 +328,126 @@ function add(category,name,price,description="",options=[],extras=[]){
 menu.push({category,name,price,description,options,extras});
 }
 
+// Menu and prices transcribed from Current Mood's updated breakfast and all-day PDFs (December 2026).
 const eggs=["Fried","Scrambled","Boiled","Poached"];
-
 const breakfastExtras=[
-["Bacon",2],
-["Sausage",2],
-["Cheese",1],
-["Plantain",2],
-["Callaloo",1]
+ ["Bacon",2],["Sausage",2],["Cheese",1],["Fried plantain",2],
+ ["Callaloo",2],["Mushrooms",3],["Shrimp",5],["Baked beans",3],
+ ["Fried dumplings",3],["Mixed vegetables",3],["Ground provisions",3],["Extra sauce",1]
 ];
-
-add("Breakfast","Breakfast Package",12,
-"Coffee or tea, fresh fruit, and your choice of eggs with toast or porridge with a saltfish fritter.",
-[
-["Beverage",["Coffee","Tea"]],
-["Breakfast choice",[
-"Fried eggs with toast",
-"Scrambled eggs with toast",
-"Boiled eggs with toast",
-"Poached eggs with toast",
-"Porridge and saltfish fritter"
-]]
-],breakfastExtras);
-
-add("Breakfast","CM Jamaican Breakfast",15,
-"Today's selection is subject to availability.",
-[],breakfastExtras);
-
-add("Breakfast","CM Breakfast Wrap",10,
-"Your choice of protein wrapped up for a satisfying start to the day. Enter your protein preference in the instructions.",
-[],breakfastExtras);
-
-add("Breakfast","CM Breakfast Hash",12,
-"Bad Dawg hot dog, golden potatoes, onions, peppers, cheese and eggs.",
-[["Egg preparation",eggs]],breakfastExtras);
-
-add("Breakfast","Eggs & Toast",5,
-"Eggs prepared your way, served with toast.",
-[["Egg preparation",eggs]],breakfastExtras);
-
-add("Breakfast","Vegetarian Omelette",10,
-"Three eggs, callaloo and peppers.",
-[],breakfastExtras);
-
-add("Breakfast","Loaded Omelette",13,
-"Three eggs, mushrooms, sausage, peppers, feta and spinach.",
-[],breakfastExtras);
-
-add("Breakfast","Bacon & Cheese Omelette",12,
-"Three-egg omelette with bacon and cheese.",
-[],breakfastExtras);
-
-add("Breakfast","Cornbread French Toast Sticks",9,
-"Golden cornbread sticks with a French-toast twist.");
-
-add("Breakfast","Pancakes",7,
-"Served with butter and syrup.");
-
-add("Breakfast","Saltfish Fritters",5,
-"Served with fresh pineapple salsa.");
-
-add("Breakfast","Egg Sandwich",7);
-
-add("Breakfast","Small Fruit Bowl",3,
-"Seasonal fresh fruit.");
-
-add("Breakfast","Large Fruit Plate",8,
-"A generous serving of seasonal fruit.");
-
-breakfastExtras.forEach(([name,price])=>
-add("Breakfast Add-ons",name,price));
-
-const bowlDescription=
-"Lemongrass rice, fresh island slaw and sauce matched to your protein.";
-
-[
-["Chicken Katsu",14],
-["Korean Fried Chicken",15],
-["Bang Bang Shrimp",17],
-["Jerk Chicken",14],
-["Fish",17],
-["Curry Chicken",14],
-["Brown Stew Chicken",14],
-["Lobster",null],
-["Falafel Mood Bowl",14]
-].forEach(([name,price])=>
-add("Mood Bowls",name,price,bowlDescription));
-
-const chickenOptions=[
-["Serving style",["With Fries","As a Bowl"]]
+const sandwichExtras=[
+ ["Cheese",1],["Bacon",2],["Egg",1],["Plantain",2],
+ ["Extra patty",3],["Bacon jam",2]
 ];
+const pastaExtras=[
+ ["Chicken",4],["Shrimp",8],["Bacon",3],["Roasted vegetables",3]
+];
+const tacoExtras=[["Cheese",1],["Coleslaw",1],["Guacamole (when available)",2]];
 
-add("Korean Fried Chicken","Plain",14,
-"Crispy and seasoned.",chickenOptions);
+add("Breakfast Package","Breakfast Package",12,
+ "Coffee or tea, seasonal fruit and a muffin, plus your choice of eggs your way & toast or porridge & a saltfish fritter.",
+ [["Beverage",["Coffee","Tea"]],["Breakfast choice",["Eggs Your Way & Toast","Porridge & a Saltfish Fritter"]]],breakfastExtras);
 
-add("Korean Fried Chicken","Korean BBQ",15,
-"Sticky, sweet-spicy gochujang BBQ glaze.",
-chickenOptions);
+add("CM Favourites","CM Jamaican Breakfast",15,"Ask your server about today's selection.",[],breakfastExtras);
+add("CM Favourites","CM Breakfast Wrap",10,
+ "Scrambled eggs and hash brown inside, with bacon, sausage or vegetables. Served with fries.",
+ [["Filling",["Bacon","Sausage","Vegetables"]]],breakfastExtras);
+add("CM Favourites","CM Breakfast Wrap — Shrimp",14,
+ "Scrambled eggs and hash brown inside, with shrimp. Served with fries.",[],breakfastExtras);
+add("CM Favourites","CM Breakfast Hash",12,
+ "Bad Dawg sausage, golden potatoes, onions and peppers, topped with cheese and eggs your way.",
+ [["Egg preparation",eggs]],breakfastExtras);
+add("CM Favourites","Baked Beans & Saltfish",10,
+ "Saltfish sautéed with baked beans and Jamaican seasonings.",[],breakfastExtras);
 
-add("Korean Fried Chicken","Padak Soy Garlic",15,
-"Soy-garlic sauce and fresh scallion.",
-chickenOptions);
+add("Three-Egg Omelettes","Vegetarian",10,"Callaloo, carrots and string beans.",[],breakfastExtras);
+add("Three-Egg Omelettes","Loaded",13,"Mushrooms, sausage, carrots, string beans and feta.",[],breakfastExtras);
+add("Three-Egg Omelettes","Bacon & Cheese",12,"Crispy bacon and melted cheese.",[],breakfastExtras);
 
-add("Island Comfort","Escovitch or Steamed Fish",19,
-"Crisp-fried with pickled vegetables or gently steamed with aromatic seasoning.",
-[["Preparation",["Escovitch","Steamed"]]]);
+add("Breakfast Extras","Eggs & Toast",5,"Fried, scrambled, boiled or poached.",[["Egg preparation",eggs]]);
+add("Breakfast Extras","Cornbread French Toast Sticks",9,"Served with syrup.");
+add("Breakfast Extras","Pancakes",7,"Served with butter and syrup.");
+add("Breakfast Extras","Saltfish Fritters",5,"Served with tropical salsa.");
+add("Breakfast Extras","Egg Sandwich",7,"With fries $10.",[["Serving",["Without fries","With fries (+$3)"]]]);
+add("Breakfast Extras","BLT",10,"Served without fries.");
+add("Breakfast Extras","Seasonal Fruit Plate",8,"A selection of fresh seasonal fruit.");
 
-add("Island Comfort","Brown Stew Fish",19,
-"Tender fish simmered in brown stew gravy.");
+add("Small Bites","Wings (5)",14,"Korean BBQ, Padak soy-garlic, Buffalo or plain.",
+ [["Flavour",["Korean BBQ","Padak soy-garlic","Buffalo","Plain"]]]);
+add("Small Bites","Bang Bang Shrimp (6)",16,"Crispy shrimp in sweet-spicy Bang Bang sauce.");
+add("Small Bites","Shrimp Rangoon (5)",15,"Crispy wontons filled with shrimp and cream cheese.");
+add("Small Bites","Jerk Chicken Taquitos (2)",13);
+add("Small Bites","Vegetable Spring Rolls (2)",11);
+add("Small Bites","Pico’d Saltfish",13,"Saltfish with fresh pico-style toppings.");
+add("Small Bites","Loaded Fries",10,"Cheese sauce and your choice of toppings.");
+add("Small Bites","Falafel Bites",11,"Served with citrus-herb dressing.");
+add("Small Bites","Quesadilla — Chicken",14);
+add("Small Bites","Quesadilla — Pork",16);
+add("Small Bites","Quesadilla — Shrimp",18);
+add("Small Bites","Quesadilla — Lobster",22,"Subject to seasonal availability.");
+add("Small Bites","Callaloo Dip & Chips",10);
 
-add("Island Comfort","Garlic Lobster",null,
-"Lobster in fragrant garlic butter, subject to availability.");
+add("Made for Sharing","CM Sharing Platter",45,
+ "Wings, jerk chicken taquitos, vegetable spring rolls and Bang Bang shrimp. Serves 3–4.");
 
-add("Sandwiches & Burgers","Chicken Sandwich",13,
-"Fresh toppings and house sauce.",
-[["Preparation",["Crispy","Grilled"]]]);
+add("Sandwiches & Burgers","Chicken Sandwich",14,"Crispy or grilled, with house sauce.",
+ [["Preparation",["Crispy","Grilled"]]],sandwichExtras);
+add("Sandwiches & Burgers","Fish Sandwich",16,"Crispy or grilled, with slaw and esco-tartar.",
+ [["Preparation",["Crispy","Grilled"]]],sandwichExtras);
+add("Sandwiches & Burgers","CM Chicken Club",15,"Chicken, bacon, lettuce and tomato on toast.",[],sandwichExtras);
+add("Sandwiches & Burgers","Kernel Burger — Single",14,"Smashed beef, house toppings and signature sauce.",[],sandwichExtras);
+add("Sandwiches & Burgers","Kernel Burger — Double",18,"Smashed beef, house toppings and signature sauce.",[],sandwichExtras);
+add("Sandwiches & Burgers","Egg Sandwich",7,"With fries $10.",
+ [["Serving",["Without fries","With fries (+$3)"]]],sandwichExtras);
+add("Sandwiches & Burgers","BLT",10,"Served without fries.",[],sandwichExtras);
 
-add("Sandwiches & Burgers","Fish Sandwich",15,
-"Crunchy slaw and esco-tartar sauce.",
-[["Preparation",["Crispy","Grilled"]]]);
+const bowlDescription="With lemongrass rice, island slaw and house sauces.";
+add("Mood Bowls","Chicken Katsu",14,bowlDescription+" Panko-crusted chicken and Moody sauce.");
+add("Mood Bowls","Bang Bang Shrimp",25,bowlDescription);
+add("Mood Bowls","Fish",17,bowlDescription+" Crispy or grilled, with fresh salsa.",
+ [["Preparation",["Crispy","Grilled"]]]);
+add("Mood Bowls","Falafel",14,bowlDescription+" Pineapple salsa and citrus-herb dressing.");
 
-add("Sandwiches & Burgers","CM Chicken Club",13,
-"Chicken, crispy bacon, lettuce and tomato on toasted bread.");
+add("Island Comfort","Jamaican Chicken",14,"Curry, brown stew or jerk.",
+ [["Preparation",["Curry","Brown stew","Jerk"]]]);
+add("Island Comfort","Curry Goat",22);
+add("Island Comfort","Island Fish",19,"Escovitch, steamed or brown stew.",
+ [["Preparation",["Escovitch","Steamed","Brown stew"]]]);
+add("Island Comfort","Shrimp",23,"Curry, garlic butter or grilled.",
+ [["Preparation",["Curry","Garlic butter","Grilled"]]]);
+add("Island Comfort","Lobster",null,"Market price. Garlic butter or grilled. Subject to seasonal availability.",
+ [["Preparation",["Garlic butter","Grilled"]]]);
 
-add("Sandwiches & Burgers","Kernel's Single Burger",11,
-"Grilled beef, house toppings and sauce.",
-[],[["Bacon Jam",2]]);
+add("A Little Pasta","Pasta Alfredo",14,"",[],pastaExtras);
+add("A Little Pasta","Jerk Chicken Al Forno",20,"",[],pastaExtras);
+add("A Little Pasta","Creamy Cajun Shrimp Pasta",21,"",[],pastaExtras);
+add("A Little Pasta","Build Your Own Pasta",14,"From $14. Choose pasta and sauce.",
+ [["Pasta",["Macaroni","Penne","Fettuccine"]],
+  ["Sauce",["Mac & cheese","Alfredo","Pesto","Tomato basil","Garlic butter","Creamy Cajun"]]],pastaExtras);
 
-add("Sandwiches & Burgers","Kernel's Double Burger",14,
-"Double grilled beef, house toppings and sauce.",
-[],[["Bacon Jam",2]]);
+const chickenServing=[["Serving style",["Fries","Bowl with lemongrass rice and island slaw"]]];
+add("Korean Fried Chicken","Plain",15,"Choose fries or a bowl with lemongrass rice and island slaw.",chickenServing);
+add("Korean Fried Chicken","Korean BBQ",17,"Choose fries or a bowl with lemongrass rice and island slaw.",chickenServing);
+add("Korean Fried Chicken","Padak Soy-Garlic",17,"Choose fries or a bowl with lemongrass rice and island slaw.",chickenServing);
 
-add("Sandwiches & Burgers","Egg Sandwich",7);
+add("Taco Three-Way","Chicken — Three Tacos",12,"Three tacos per order.",[],tacoExtras);
+add("Taco Three-Way","Shrimp — Three Tacos",15,"Three tacos per order.",[],tacoExtras);
+add("Taco Three-Way","Fish — Three Tacos",14,"Three tacos per order.",[],tacoExtras);
+add("Taco Three-Way","Island Veggie — Three Tacos",12,"Three tacos per order.",[],tacoExtras);
 
-add("Start Small & Share","Wings",13,
-"Crispy chicken wings.",
-[["Flavour",[
-"Korean BBQ","Padak Soy Garlic","Plain","Buffalo"
-]]]);
+add("Little Moods","Grilled Cheese",6);
+add("Little Moods","Chicken Strips & Chips",8);
+add("Little Moods","Pasta",6,"Butter or tomato sauce.",[["Sauce",["Butter","Tomato sauce"]]]);
 
-add("Start Small & Share","Bang Bang Shrimp",16,
-"Golden shrimp tossed in sweet-spicy Bang Bang sauce.");
-
-add("Start Small & Share","Shrimp Rangoon",15,
-"Crunchy wontons with shrimp and creamy cheese.");
-
-add("Start Small & Share","Jerk Chicken Taquitos",13,
-"Crisp rolled tortillas with jerk chicken.");
-
-add("Start Small & Share","Vegetable Spring Rolls",11,
-"Golden rolls with savoury vegetable filling.");
-
-add("Start Small & Share","Pico'd Saltfish",13,
-"Savoury saltfish with fresh pico-style toppings.");
-
-add("Start Small & Share","Loaded Fries",10,
-"Hot fries, cheese sauce and toppings.");
-
-add("Start Small & Share","Falafel Bites",11,
-"Golden chickpea bites with citrus-herb dip.");
-
-add("Start Small & Share","Quesadillas",14,
-"Toasted tortillas with melted cheese.",
-[["Filling",[
-"Chicken","Shrimp","Pork","Lobster if available"
-]]]);
-
-add("Start Small & Share","Callaloo Dip & Chips",10,
-"Warm, creamy callaloo dip with crunchy chips.");
-
-add("Start Small & Share","CM Sharing Platter",45,
-"Wings, jerk chicken taquitos, vegetable spring rolls and Bang Bang shrimp. Serves 3–4.");
-
-add("Kids Meals","Grilled Cheese",6);
-add("Kids Meals","Chicken Strips",8);
-
-add("Kids Meals","Pasta",6,"",
-[["Sauce",["Butter","Tomato Sauce"]]]);
-
-add("Kids Meals","Chicken & Rice",8);
-
-[
-["Lemongrass Rice",4],
-["Fries",5],
-["Fried Plantain",4],
-["Steamed Vegetables",4],
-["Rice & Peas",4],
-["Loaded Fries",10],
-["Steamed Cabbage",4],
-["Island Slaw",4]
-].forEach(([name,price])=>
-add("Sides",name,price));
+const threeDollarSides=["Lemongrass rice","Rice & peas","Pumpkin rice","Festival","Ground provisions","Carrots & string beans"];
+threeDollarSides.forEach(name=>add("Sides & Sauces",name,3));
+add("Sides & Sauces","Fried plantain",4);
+add("Sides & Sauces","Island slaw",4);
+add("Sides & Sauces","Fries",5);
+add("Sides & Sauces","Loaded fries",10);
+add("Sides & Sauces","Extra Moody sauce",1);
+add("Sides & Sauces","Extra esco-tartar",1);
+add("Sides & Sauces","Extra Scotch bonnet sauce",1);
 
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Number(n).toFixed(2);
@@ -639,6 +568,8 @@ const extras=[
 ...$("choices").querySelectorAll("input:checked")
 ];
 
+const optionPrice=options.some(x=>x==="Serving: With fries (+$3)")?3:0;
+
 const extraPrice=extras.reduce(
 (sum,x)=>sum+Number(x.dataset.price),0
 );
@@ -647,7 +578,7 @@ return {
 name:current.name,
 category:current.category,
 price:current.price===null
-?null:current.price+extraPrice,
+?null:current.price+extraPrice+optionPrice,
 quantity:Number($("quantity").value),
 options:[
 ...options,
@@ -816,7 +747,7 @@ ORDER ITEMS
 ${items}
 
 Menu subtotal: ${money(subtotal())}
-Currency: USD — pending confirmation
+Currency: USD
 
 ${cart.some(x=>x.price===null)
 ?"Market-price items require confirmation.":""}
@@ -826,7 +757,7 @@ ${customer.instructions||"None"}
 
 PAYMENT: NOT COLLECTED
 
-Taxes and service charges not included.
+10% dine-in/bar service charge and any applicable taxes not included.
 Restaurant must confirm availability,
 final price and order acceptance.
 
